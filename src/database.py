@@ -66,8 +66,10 @@ class DatabaseHandler:
                 c.sensor,
                 c.tipo_falha,
                 c.severidade,
-                c.frequencia,  -- <--- ADICIONADO: Necessário para achar os harmônicos
-                s.dados_sinal
+                c.frequencia,
+                s.dados_sinal,
+                s.valor_rms,      -- <--- VOLTOU: Necessário para os gráficos
+                s.valor_maximo    -- <--- VOLTOU: Bom manter para futuras análises
             FROM sinais_janelados s
             JOIN catalogo_arquivos c ON s.catalogo_id = c.id
             WHERE c.sensor IN :sensors

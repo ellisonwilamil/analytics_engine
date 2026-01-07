@@ -89,5 +89,32 @@ class MLEngine:
             "accuracy": accuracy_score(y_test, y_pred),
             "report": classification_report(y_test, y_pred, output_dict=True),
             "confusion_matrix": confusion_matrix(y_test, y_pred),
-            "classes": clf.classes_
+            "classes": clf.classes_,
+            "y_test": y_test
+        }
+    
+    def run_clustering(self, df, model_config):
+        """
+        Roda K-Means (Não Supervisionado) usando as mesmas 6 features do TCC.
+        Isso permite ver se a falha se separa "naturalmente" sem labels.
+        """
+        print(" -> Extraindo features para Clusterização...")
+        
+        # 1. Usa a MESMA extração de 6 harmônicos da classificação (Reaproveitamento de código)
+        X = df.apply(self.extract_harmonics, axis=1, result_type='expand').values
+        
+        # 2. Normalização (Mandatória para K-Means funcionar bem)
+        scaler = StandardScaler()
+        X_scaled = scaler.fit_transform(X)
+        
+        # 3. Configura e Roda K-Means
+        n_clusters = int(model_config['model']['params'].get('n_clusters', 3))
+        kmeans = KMeans(n_clusters=n_clusters, random_state=42, n_init='auto')
+        
+        labels = kmeans.fit_predict(X_scaled)
+        
+        return {
+            "labels": labels,
+            "inertia": kmeans.inertia_,
+            "X_pca": X_scaled # Retornamos os dados (6 dimensões) para o dashboard plotar (ele pega as 2 primeiras)
         }
