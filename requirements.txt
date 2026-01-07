@@ -7,3 +7,6 @@ python-dotenv
 scikit-learn
 scipy
 matplotlib
+plotly
+seaborn
+nbformat>=4.2.0
