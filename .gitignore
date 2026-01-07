@@ -1,0 +1,19 @@
+# --- Ambiente Python ---
+.venv/
+__pycache__/
+*.pyc
+
+# --- Configurações Sensíveis ---
+.env
+.ipynb_checkpoints/
+
+# --- Dados Pesados (NÃO SUBIR) ---
+notebooks/dados_offline/
+*.csv
+*.sql
+*.dump
+*.zip
+
+# --- Logs e Temporários ---
+*.log
+EOT
