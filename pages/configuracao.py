@@ -27,20 +27,22 @@ with st.form("config_form"):
         selected_severity = st.multiselect("Severidade", options=['n1', 'n2', 'n3', 'NA'], default=['n1', 'n2', 'n3', 'NA'])
     
     with col2:
-        st.subheader("2. Algoritmo & Hiperparâmetros")
-        model_type = st.selectbox("Modelo", ["Random Forest", "SVM", "K-Means (Não Supervisionado)", "KNN"])
+        st.subheader("2. Algoritmo (Baseline TCC)")
         
-        # Parâmetros dinâmicos baseados no modelo
+        # MUDANÇA AQUI:
+        # Substituímos ["Random Forest", "KNN"...] pelos algoritmos citados no PDF
+        model_type = st.selectbox(
+            "Modelo", 
+            ["DTC (Árvore de Decisão)", "SVM (Polinomial)", "OvO (One-vs-One)"]
+        )
+        
+        # Parâmetros dinâmicos
         params = {}
-        if model_type == "Random Forest":
-            params['n_estimators'] = st.number_input("Nº Árvores", 10, 500, 100)
-            params['max_depth'] = st.number_input("Profundidade Máx", 2, 50, 10)
-        elif model_type == "K-Means (Não Supervisionado)":
-            params['n_clusters'] = st.number_input("Nº Clusters", 2, 10, 4)
-            
-        st.subheader("3. Pré-processamento")
-        use_fft = st.checkbox("Aplicar FFT (Domínio da Frequência)", value=True)
-        normalize = st.checkbox("Normalizar Dados (StandardScaler)", value=True)
+        
+        # No PDF, o SVM utilizou Kernel Polinomial, então permitimos escolher o grau
+        if model_type == "SVM (Polinomial)":
+            params['degree'] = st.number_input("Grau do Polinômio", 2, 10, 3)            
+
 
     # Nome do Arquivo
     st.divider()

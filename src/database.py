@@ -59,10 +59,6 @@ class DatabaseHandler:
             return result[0]
 
     def fetch_training_data(self, sensores, falhas, severidades, limit=None):
-        """
-        Busca os dados BRUTOS (arrays) para o treinamento.
-        CUIDADO: Isso pode ser pesado. O ideal é usar LIMIT.
-        """
         limit_clause = f"LIMIT {limit}" if limit else ""
         
         query = text(f"""
@@ -70,9 +66,8 @@ class DatabaseHandler:
                 c.sensor,
                 c.tipo_falha,
                 c.severidade,
-                s.dados_sinal,
-                s.valor_rms,
-                s.valor_maximo
+                c.frequencia,  -- <--- ADICIONADO: Necessário para achar os harmônicos
+                s.dados_sinal
             FROM sinais_janelados s
             JOIN catalogo_arquivos c ON s.catalogo_id = c.id
             WHERE c.sensor IN :sensors
@@ -81,7 +76,6 @@ class DatabaseHandler:
             {limit_clause}
         """)
         
-        # O Pandas converte automaticamente o Array do Postgres para lista Python
         return pd.read_sql(query, self.engine, params={
             "sensors": tuple(sensores),
             "faults": tuple(falhas),
